@@ -14,3 +14,7 @@ class Patient(models.Model):
 class MedicalRecord(models.Model):
     record_details = models.CharField()
     patient = models.OneToOneField(Patient, on_delete=models.CASCADE)
+
+class Treatment(models.Model):
+    treatment_name = models.CharField(max_length=100)
+
