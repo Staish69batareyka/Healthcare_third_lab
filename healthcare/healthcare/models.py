@@ -1,4 +1,5 @@
 from django.db import models
+from datetime import datetime
 
 
 class Doctor(models.Model):
@@ -17,4 +18,9 @@ class MedicalRecord(models.Model):
 
 class Treatment(models.Model):
     treatment_name = models.CharField(max_length=100)
+
+class PatientTreatment(models.Model):
+    patient = models.ForeignKey(Patient, on_delete=models.CASCADE, related_name='name')
+    treatment = models.ForeignKey(Treatment, on_delete=models.CASCADE, related_name='treatment')
+    date_started = datetime.now()
 
