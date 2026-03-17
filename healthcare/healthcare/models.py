@@ -16,14 +16,17 @@ class Patient(models.Model):
     age = models.IntegerField()
     contact_info = models.CharField(max_length=225)
     doctor = models.ForeignKey(Doctor, on_delete=models.CASCADE, related_name='patients')
-    treatments = models.ManyToManyField(Treatment)
+    # treatments = models.ManyToManyField(Treatment)
 
 class MedicalRecord(models.Model):
     record_details = models.CharField()
     patient = models.OneToOneField(Patient, on_delete=models.CASCADE)
 
-# class PatientTreatment(models.Model):
-#     patient = models.ForeignKey(Patient, on_delete=models.CASCADE, related_name='name')
-#     treatment = models.ForeignKey(Treatment, on_delete=models.CASCADE, related_name='treatment')
-#     date_started = datetime.now()
+class PatientTreatment(models.Model):
+    patient = models.ForeignKey(Patient, on_delete=models.CASCADE, related_name='name')
+    treatment = models.ForeignKey(Treatment, on_delete=models.CASCADE, related_name='treatment')
+    date_started = datetime.now()
+    note = models.CharField()
+
+
 
